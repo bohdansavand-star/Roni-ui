@@ -27,7 +27,7 @@ const MIME = {
 // Єдині публічні файли. .env та private-orders недоступні через браузер.
 function publicFile(urlPath) {
     if (urlPath === "/") return "index.html";
-    if (["/index.html", "/product.html", "/style.css", "/product-page.css", "/app.js", "/products.json"].includes(urlPath)) {
+    if (["/index.html", "/product.html", "/style.css", "/product-page.css", "/product-variants.css", "/product-variants.js", "/app.js", "/products.json"].includes(urlPath)) {
         return urlPath.slice(1);
     }
     if (/^\/images\/[\w-]+\.(png|jpe?g|webp)$/i.test(urlPath)) return urlPath.slice(1);
@@ -129,6 +129,47 @@ function makeEmail(order) {
 
 // Перед запуском заповніть .env. Паролі НІКОЛИ не додавайте в app.js.
 function configureEmail() {
+    if (process.env.BREVO_API_KEY) {
+        const { BREVO_API_KEY, MAIL_FROM, ORDER_EMAIL } = process.env;
+
+        if (!MAIL_FROM || !ORDER_EMAIL) {
+            console.warn("Brevo: missing email settings.");
+            return null;
+        }
+
+        return async order => {
+            const response = await fetch(
+                "https://api.brevo.com/v3/smtp/email",
+                {
+                    method: "POST",
+                    headers: {
+                        "api-key": BREVO_API_KEY,
+                        "content-type": "application/json",
+                        accept: "application/json"
+                    },
+                    body: JSON.stringify({
+                        sender: {
+                            name: "RoNi",
+                            email: MAIL_FROM
+                        },
+                        to: [{ email: ORDER_EMAIL }],
+                        subject: "RoNi: нове замовлення № " + order.orderId,
+                        textContent: makeEmail(order)
+                    }),
+                    signal: AbortSignal.timeout(20000)
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Brevo HTTP " + response.status);
+            }
+
+            const result = await response.json();
+            if (!result.messageId) {
+                throw new Error("Brevo did not return a message ID.");
+            }
+        };
+    }
     const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, ORDER_EMAIL, MAIL_FROM } = process.env;
     if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !ORDER_EMAIL) {
         console.warn("SMTP ще не налаштовано. Форма працюватиме після заповнення .env.");
