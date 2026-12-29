@@ -1,0 +1,15 @@
+{
+  "name": "roni-visitka",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RoNi — сайт-візитівка з каталогом та заявками",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "nodemailer": "^11.4.0"
+  }
+}

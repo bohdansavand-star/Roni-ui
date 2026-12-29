@@ -1,0 +1,1261 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoNi — чистота на кожен день</title>
+    <link rel="icon" type="image/png" href="images/roni-logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="product-variants.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        .delivery-section {
+            background: #f8f8f4;
+            padding: 100px 6%;
+            scroll-margin-top: 30px;
+        }
+
+        .delivery-inner {
+            width: min(1180px, 100%);
+            margin: 0 auto;
+        }
+
+        .delivery-heading {
+            max-width: 720px;
+            margin: 0 auto 58px;
+            text-align: center;
+        }
+
+        .delivery-heading .subtitle,
+        .delivery-process .subtitle,
+        .delivery-payment .subtitle,
+        .delivery-faq>.subtitle {
+            color: #315d36;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .delivery-heading h2,
+        .delivery-process h2,
+        .delivery-payment h2,
+        .delivery-faq h2 {
+            color: #202820;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.15;
+            margin: 0 0 20px;
+        }
+
+        .delivery-intro {
+            color: #747970;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .delivery-methods {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 90px;
+        }
+
+        .delivery-card {
+            background: #fff;
+            border: 1px solid #e8eae3;
+            border-radius: 18px;
+            padding: 34px 30px;
+            min-height: 230px;
+        }
+
+        .delivery-card-accent {
+            background: #17351f;
+            color: #fff;
+            border-color: #17351f;
+        }
+
+        .delivery-icon {
+            color: #315d36;
+            font-size: 30px;
+            display: inline-block;
+            margin-bottom: 22px;
+        }
+
+        .delivery-card-accent .delivery-icon,
+        .delivery-card-accent .delivery-label {
+            color: #d5e4d2;
+        }
+
+        .delivery-label {
+            color: #829080;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.7px;
+            margin: 0 0 10px;
+        }
+
+        .delivery-card h3 {
+            color: inherit;
+            font-size: 21px;
+            margin: 0 0 12px;
+        }
+
+        .delivery-card p:last-child {
+            color: #7b8179;
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .delivery-card-accent p:last-child {
+            color: #e0e8de;
+        }
+
+        .delivery-details {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 70px;
+            padding: 65px 0;
+            border-top: 1px solid #e1e4dc;
+            border-bottom: 1px solid #e1e4dc;
+        }
+
+        .delivery-process h2,
+        .delivery-payment h2,
+        .delivery-faq h2 {
+            font-size: clamp(28px, 3vw, 36px);
+        }
+
+        .delivery-steps {
+            display: grid;
+            gap: 25px;
+            margin-top: 34px;
+        }
+
+        .delivery-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .delivery-step>span {
+            color: #315d36;
+            font-family: "Playfair Display", serif;
+            font-size: 22px;
+            border-bottom: 1px solid #315d36;
+            padding-bottom: 5px;
+        }
+
+        .delivery-step h3 {
+            color: #273128;
+            font-size: 17px;
+            margin: 0 0 6px;
+        }
+
+        .delivery-step p,
+        .delivery-payment>p:not(.subtitle) {
+            color: #777e75;
+            font-size: 15px;
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        .delivery-note {
+            display: flex;
+            gap: 13px;
+            align-items: flex-start;
+            background: #edf1e9;
+            border-radius: 12px;
+            padding: 17px;
+            margin-top: 25px;
+        }
+
+        .delivery-note span {
+            color: #315d36;
+            font-weight: 700;
+        }
+
+        .delivery-note p {
+            color: #4f5b4e;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .delivery-faq {
+            padding-top: 75px;
+        }
+
+        .delivery-faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1px;
+            background: #e1e4dc;
+            border: 1px solid #e1e4dc;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .delivery-faq-grid article {
+            background: #fff;
+            padding: 25px 28px;
+        }
+
+        .delivery-faq-grid h3 {
+            color: #273128;
+            font-size: 16px;
+            margin: 0 0 9px;
+        }
+
+        .delivery-faq-grid p {
+            color: #777e75;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        @media (max-width: 800px) {
+            .delivery-section {
+                padding: 70px 5%;
+            }
+
+            .delivery-methods {
+                grid-template-columns: 1fr;
+                margin-bottom: 60px;
+            }
+
+            .delivery-card {
+                min-height: auto;
+            }
+
+            .delivery-details {
+                grid-template-columns: 1fr;
+                gap: 45px;
+                padding: 50px 0;
+            }
+
+
+        }
+
+        @media (max-width: 560px) {
+            .delivery-faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .delivery-heading {
+                margin-bottom: 38px;
+            }
+
+            .delivery-intro {
+                font-size: 15px;
+            }
+
+            .delivery-card {
+                padding: 27px 24px;
+            }
+
+        }
+
+        /* RONI — ДЕ ПРИДБАТИ */
+        .roni-about .roni-stores {
+            background: #edf0e8;
+            border-radius: 24px;
+            padding: clamp(20px, 3.5vw, 45px);
+        }
+        .roni-about .stores-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+        .roni-about .stores-header h1 {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(32px, 4vw, 54px);
+            line-height: 1.1;
+            color: #17351f;
+            margin: 0 0 12px;
+        }
+        .roni-about .stores-header p {
+            font-size: 16px;
+            color: #647160;
+            margin: 0;
+        }
+        .roni-about .stores-online {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #17351f;
+            color: #fff;
+            padding: 15px 24px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background .2s;
+        }
+        .roni-about .stores-online:hover {
+            background: #416346;
+        }
+        .roni-about .stores-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .roni-about .store-city {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+            padding: 25px;
+            background: #fff;
+            border: 1px solid #dce3d8;
+            border-radius: 18px;
+        }
+        .roni-about .store-city h2 {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 30px;
+            font-weight: 600;
+            color: #17351f;
+            margin: 0 0 18px;
+        }
+        .roni-about .store-lviv {
+            grid-row: span 2;
+            background: #17351f;
+            border-color: #17351f;
+        }
+        .roni-about .store-lviv h2 {
+            font-size: 44px;
+            color: #fff;
+        }
+        .roni-about .store-list {
+            display: grid;
+            gap: 8px;
+        }
+        .roni-about .store-list a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f3f5f0;
+            padding: 12px 15px;
+            border-radius: 9px;
+            color: #17351f;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+            transition: background .2s, transform .2s;
+        }
+        .roni-about .store-list a::after {
+            content: "↗";
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .roni-about .store-list a:hover {
+            background: #dce7d8;
+            transform: translateY(-2px);
+        }
+        .roni-about .store-lviv .store-list a {
+            color: #fff;
+            background: rgba(255,255,255,.09);
+        }
+        .roni-about .store-lviv .store-list a:hover {
+            background: rgba(255,255,255,.18);
+        }
+        .roni-about .stores-note {
+            color: #647160;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+        @media (max-width: 900px) {
+            .roni-about .stores-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .roni-about .store-lviv {
+                grid-column: 1 / -1;
+                grid-row: auto;
+            }
+            .roni-about .store-lviv .store-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 550px) {
+            .roni-about .stores-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .roni-about .stores-grid,
+            .roni-about .store-lviv .store-list {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .roni-about .store-city {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        ✦ Безкоштовна доставка від 999 грн
+    </div>
+
+    <header>
+        <a href="#home" class="logo">
+            <span>RoNi</span>
+            <small>EST. 2016</small>
+        </a>
+
+        <nav>
+            <a href="#home" class="active">Головна</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#about">Про нас</a>
+            <a href="#delivery">Доставка</a>
+        </nav>
+
+        <div class="header-icons">
+            <button type="button" id="searchOpen" class="search-open" aria-label="Пошук">⌕</button>
+            <button type="button" class="header-cart" data-open-cart aria-label="Відкрити кошик">🛒</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="subtitle">Чистота. Комфорт. RoNi.</p>
+
+                <h1>RoNi — чистота<br>на кожен день</h1>
+
+                <p class="hero-text">
+                    Якісні миючі та гігієнічні засоби
+                    для вашого дому.
+                </p>
+
+                <a href="#catalog" class="main-button">
+                    Відкрити каталог <span>→</span>
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <img src="images/section1.png" alt="Засоби для дому">
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="categories">
+
+            <a href="#catalog" data-category="kitchen" class="category kitchen">
+                <div>
+                    <h3>Для кухні</h3>
+                    <p>Переглянути →</p>
+                </div>
+            </a>
+
+            <a href="#catalog" data-category="bathroom" class="category bathroom">
+                <div>
+                    <h3>Для ванної</h3>
+                    <p>Переглянути →</p>
+                </div>
+            </a>
+
+            <a href="#catalog" data-category="laundry" class="category laundry">
+                <div>
+                    <h3>Для прання</h3>
+                    <p>Переглянути →</p>
+                </div>
+            </a>
+
+            <a href="#catalog" data-category="hygiene" class="category hygiene">
+                <div>
+                    <h3>Гігієна</h3>
+                    <p>Переглянути →</p>
+                </div>
+            </a>
+
+            <a href="#catalog" data-category="home" class="category home">
+                <div>
+                    <h3>Для дому</h3>
+                    <p>Переглянути →</p>
+                </div>
+            </a>
+
+        </section>
+
+        <!-- PRODUCTS -->
+
+        <section class="products section" id="catalog">
+
+            <div class="section-heading">
+                <div>
+                    <p class="subtitle">— Популярні товари —</p>
+                    <h2>Обирай найкраще</h2>
+                </div>
+            </div>
+
+            <div class="catalog-filter" aria-label="Категорії товарів">
+
+                <button type="button" data-category="all" class="active" aria-pressed="true">
+                    Усі товари
+                </button>
+
+                <button type="button" data-category="kitchen" aria-pressed="false">
+                    Для кухні
+                </button>
+
+                <button type="button" data-category="bathroom" aria-pressed="false">
+                    Для ванної
+                </button>
+
+                <button type="button" data-category="laundry" aria-pressed="false">
+                    Для прання
+                </button>
+
+                <button type="button" data-category="hygiene" aria-pressed="false">
+                    Гігієна
+                </button>
+
+                <button type="button" data-category="home" aria-pressed="false">
+                    Для дому
+                </button>
+
+            </div>
+
+            <p id="catalogStatus" role="status">
+                Завантажуємо каталог…
+            </p>
+
+            <div class="product-grid" id="catalogProducts"></div>
+
+            <!-- LUXURY COLLECTION -->
+
+            <section class="luxury-showcase" id="luxuryShowcase" hidden>
+
+                <div class="luxury-showcase-header">
+
+                    <div class="luxury-showcase-content">
+
+                        <p class="luxury-showcase-label">RoNi</p>
+
+                        <h2>Luxury Collection</h2>
+
+                        <p>Парфумовані крем-мила</p>
+
+                    </div>
+
+                </div>
+
+                <div class="product-grid luxury-grid" id="luxuryProducts"></div>
+
+            </section>
+
+            <!-- END LUXURY COLLECTION -->
+
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+
+                    if (typeof renderCatalog !== "function") return;
+
+                    const luxuryIds = new Set([
+                        "product-10",
+                        "product-11",
+                        "product-12",
+                        "product-13"
+                    ]);
+
+                    function renderCard(product) {
+
+                        const id = html(product.id);
+                        const name = html(product.name);
+
+                        return `
+                    <article class="product-card" id="${id}">
+
+                        <a class="product-preview"
+                           href="${productHref(product.id)}">
+
+                            <div class="product-image">
+                                ${imageMarkup(product)}
+                            </div>
+
+                        </a>
+
+                        <div class="product-info">
+
+                            <h3>
+                                <a href="${productHref(product.id)}">
+                                    ${name}
+                                </a>
+                            </h3>
+
+                            <p class="price">
+                                ${money(product.price)}
+                            </p>
+
+                            <div class="product-actions">
+
+                                <button class="buy-button"
+                                        type="button"
+                                        data-buy="${id}">
+                                    Купити
+                                </button>
+
+                                <button class="add-cart-btn"
+                                        type="button"
+                                        data-add="${id}">
+                                    ＋
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+                `;
+                    }
+
+                    renderCatalog = function () {
+
+                        const grid = document.getElementById("catalogProducts");
+                        const luxuryGrid = document.getElementById("luxuryProducts");
+                        const luxurySection = document.getElementById("luxuryShowcase");
+                        const status = document.getElementById("catalogStatus");
+
+                        const selected = currentCategory === "luxury"
+                            ? "all"
+                            : currentCategory;
+
+                        document.querySelector("#catalog .section-heading h2")
+                            .textContent = categoryNames[selected] || categoryNames.all;
+
+                        document.querySelectorAll(".catalog-filter button")
+                            .forEach(button => {
+
+                                const active = button.dataset.category === selected;
+
+                                button.classList.toggle("active", active);
+                                button.setAttribute("aria-pressed", String(active));
+
+                            });
+
+                        if (!catalogLoaded) {
+
+                            status.textContent = catalogFailed
+                                ? "Не вдалося завантажити каталог. Оновіть сторінку."
+                                : "Завантажуємо каталог…";
+
+                            grid.innerHTML = "";
+                            luxuryGrid.innerHTML = "";
+                            luxurySection.hidden = true;
+
+                            return;
+                        }
+
+                        const visible = products.filter(product =>
+                            selected === "all" ||
+                            product.categories?.includes(selected)
+                        );
+
+                        const regularProducts = visible.filter(product =>
+                            !luxuryIds.has(product.id)
+                        );
+
+                        const luxuryProducts = visible.filter(product =>
+                            luxuryIds.has(product.id)
+                        );
+
+                        grid.innerHTML =
+                            regularProducts.map(renderCard).join("");
+
+                        luxuryGrid.innerHTML =
+                            luxuryProducts.map(renderCard).join("");
+
+                        luxurySection.hidden = luxuryProducts.length === 0;
+
+                        status.textContent = visible.length
+                            ? ""
+                            : "У цій категорії поки немає товарів.";
+                    };
+
+                    renderCatalog();
+
+                }, { once: true });
+            </script>
+
+        </section>
+
+        <!-- END CATALOG -->
+
+        <!-- ABOUT -->
+        <section class="roni-about" id="about" aria-labelledby="about-title">
+            <div class="about-shell">
+
+                <!-- ДЕ ПРИДБАТИ RONI -->
+                <div class="roni-stores">
+                    <div class="stores-header">
+                        <div>
+                            <h1 id="about-title">Де придбати RoNi?</h1>
+                            <p>Мережі магазинів у містах України</p>
+                        </div>
+                        <a href="#catalog" class="stores-online">Купити онлайн →</a>
+                    </div>
+
+                    <div class="stores-grid">
+                        <article class="store-city store-lviv">
+                            <h2>Львів</h2>
+                            <div class="store-list">
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A0%D1%83%D0%BA%D0%B0%D0%B2%D0%B8%D1%87%D0%BA%D0%B0+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C+%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer">Рукавичка</a>
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%92%D1%81%D0%B5+%D0%B2%D1%96%D0%B4+1+%D0%B3%D1%80%D0%BD+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C+%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer">Все від 1 грн</a>
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%84+%D0%A2%D0%B0%D0%BA%D0%B5%21+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C+%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer">Є Таке!</a>
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A7%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%8C%D0%BA%D0%BE+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C+%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer">Чистенько</a>
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%90%D1%80%D1%81%D0%B5%D0%BD+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C+%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer">Арсен</a>
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%B2%D1%96%D0%B9+%D0%9C%D0%B0%D1%80%D0%BA%D0%B5%D1%82+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C+%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer">Свій Маркет</a>
+                            </div>
+                        </article>
+
+                        <article class="store-city">
+                            <h2>Луцьк</h2>
+                            <div class="store-list">
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%B0%D0%BC+%D0%A2%D0%B0%D0%BC+%D0%9B%D1%83%D1%86%D1%8C%D0%BA%2C+%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer">Там Там</a>
+                            </div>
+                        </article>
+
+                        <article class="store-city">
+                            <h2>Рівне</h2>
+                            <div class="store-list">
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9F%D0%BE%D0%BB%D0%BE%D1%81%D0%BA%D1%83%D0%BD+%D0%A0%D1%96%D0%B2%D0%BD%D0%B5%2C+%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer">Полоскун</a>
+                            </div>
+                        </article>
+
+                        <article class="store-city">
+                            <h2>Київ</h2>
+                            <div class="store-list">
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=DINI+%D0%9A%D0%B8%D1%97%D0%B2%2C+%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer">DINI</a>
+                            </div>
+                        </article>
+
+                        <article class="store-city">
+                            <h2>Вінниця</h2>
+                            <div class="store-list">
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A8%D0%B8%D0%BA+%D1%96+%D0%91%D0%BB%D0%B8%D1%81%D0%BA+%D0%92%D1%96%D0%BD%D0%BD%D0%B8%D1%86%D1%8F%2C+%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer">Шик і Блиск</a>
+                            </div>
+                        </article>
+
+                    </div>
+                    <p class="stores-note">Наявність продукції уточнюйте в обраному магазині.</p>
+                </div>
+
+                <!-- ПРО БРЕНД -->
+                <div class="about-story">
+                    <div>
+                        <p class="about-eyebrow">Про бренд</p>
+
+                        <h2>
+                            Турбота про дім.<br>
+                            Турбота про вас.
+                        </h2>
+                    </div>
+
+                    <div class="about-story-copy">
+                        <p>
+                            Ми віримо, що чистота — це не просто порядок,
+                            а відчуття комфорту у найзвичніших моментах життя.
+                        </p>
+
+                        <p>
+                            Асортимент RoNi об'єднує засоби для прибирання
+                            кухні, ванної кімнати, догляду за поверхнями
+                            та крем-мило для щоденного використання.
+                            Обирайте те, що підходить саме вашому дому.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- НАША ПРОДУКЦІЯ -->
+                <div class="about-range">
+
+                    <div class="about-range-heading">
+                        <h2>Для кожного куточка дому</h2>
+
+                        <a href="#catalog" class="about-link">
+                            Весь каталог →
+                        </a>
+                    </div>
+
+                    <div class="about-range-grid">
+
+                        <a href="#catalog" data-category="home" class="about-category">
+
+                            <div class="about-category-photo about-tone-sage">
+                                <img src="images/product8.png" alt="" loading="lazy">
+                            </div>
+
+                            <div class="about-category-copy">
+                                <div>
+                                    <h3>Для дому</h3>
+                                    <p>Підлога, скло та поверхні</p>
+                                </div>
+
+                                <span class="about-arrow">→</span>
+                            </div>
+                        </a>
+
+                        <a href="#catalog" data-category="kitchen" class="about-category">
+
+                            <div class="about-category-photo about-tone-sand">
+                                <img src="images/product16.png" alt="" loading="lazy">
+                            </div>
+
+                            <div class="about-category-copy">
+                                <div>
+                                    <h3>Для кухні</h3>
+                                    <p>Догляд за кухонними поверхнями</p>
+                                </div>
+
+                                <span class="about-arrow">→</span>
+                            </div>
+                        </a>
+
+                        <a href="#catalog" data-category="bathroom" class="about-category">
+
+                            <div class="about-category-photo about-tone-blue">
+                                <img src="images/product14.png" alt="" loading="lazy">
+                            </div>
+
+                            <div class="about-category-copy">
+                                <div>
+                                    <h3>Для ванної</h3>
+                                    <p>Догляд за сантехнікою та кахлем</p>
+                                </div>
+
+                                <span class="about-arrow">→</span>
+                            </div>
+                        </a>
+
+                        <a href="#catalog" data-category="hygiene" class="about-category">
+
+                            <div class="about-category-photo about-tone-rose">
+                                <img src="images/product-2.png" alt="" loading="lazy">
+                            </div>
+
+                            <div class="about-category-copy">
+                                <div>
+                                    <h3>Гігієна</h3>
+                                    <p>Крем-мило на кожен день</p>
+                                </div>
+
+                                <span class="about-arrow">→</span>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- КОНТАКТИ -->
+                <div class="about-contact">
+                    <div>
+                        <h2>Залишилися запитання?</h2>
+
+                        <p>
+                            Зв'яжіться з нами, щоб дізнатися більше
+                            про продукцію та оформлення замовлення.
+                        </p>
+                    </div>
+
+                    <a href="#contacts" class="about-button about-button-light">
+                        Наші контакти →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DELIVERY -->
+        <section class="delivery-section section" id="delivery">
+            <div class="delivery-inner">
+
+                <div class="delivery-heading">
+                    <p class="subtitle">RoNi · ДОСТАВКА</p>
+                    <h2>Ваше замовлення —<br>з турботою до дверей</h2>
+                    <p class="delivery-intro">
+                        Ми подбали, щоб замовляти засоби RoNi було просто та зручно.
+                        Оберіть зручний спосіб отримання, а остаточні деталі узгодить наш менеджер.
+                    </p>
+                </div>
+
+                <div class="delivery-methods">
+
+                    <article class="delivery-card">
+                        <span class="delivery-icon">▣</span>
+                        <p class="delivery-label">СПОСІБ 01</p>
+                        <h3>Нова пошта</h3>
+                        <p>Отримайте посилку у зручному відділенні або поштоматі Нової пошти.</p>
+                    </article>
+
+                    <article class="delivery-card">
+                        <span class="delivery-icon">⌂</span>
+                        <p class="delivery-label">СПОСІБ 02</p>
+                        <h3>Кур’єрська доставка</h3>
+                        <p>За доступності послуги замовлення можна отримати за вказаною адресою.</p>
+                    </article>
+
+                    <article class="delivery-card delivery-card-accent">
+                        <span class="delivery-icon">✧</span>
+                        <p class="delivery-label">ПРИЄМНИЙ БОНУС</p>
+                        <h3>Безкоштовна доставка</h3>
+                        <p>Для замовлень на суму від <strong>999 грн</strong> діє безкоштовна доставка.</p>
+                    </article>
+
+                </div>
+
+                <div class="delivery-details">
+
+                    <div class="delivery-process">
+                        <p class="subtitle">УСЕ ПРОСТО</p>
+                        <h2>Як отримати замовлення</h2>
+
+                        <div class="delivery-steps">
+
+                            <div class="delivery-step">
+                                <span>01</span>
+                                <div>
+                                    <h3>Оберіть товари</h3>
+                                    <p>Натисніть «Купити» або додайте потрібні засоби до кошика.</p>
+                                </div>
+                            </div>
+
+                            <div class="delivery-step">
+                                <span>02</span>
+                                <div>
+                                    <h3>Заповніть дані</h3>
+                                    <p>Вкажіть контактний номер, місто та зручний спосіб отримання.</p>
+                                </div>
+                            </div>
+
+                            <div class="delivery-step">
+                                <span>03</span>
+                                <div>
+                                    <h3>Отримайте посилку</h3>
+                                    <p>Менеджер підтвердить замовлення, узгодить оплату та доставку.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="delivery-payment">
+                        <p class="subtitle">ЗРУЧНО ТА ПРОЗОРО</p>
+                        <h2>Підтвердження замовлення</h2>
+
+                        <p>
+                            Залиште заявку, і менеджер зателефонує вам для підтвердження деталей
+                            та узгодження способу оплати. Онлайн-оплати на сайті немає.
+                        </p>
+
+                        <div class="delivery-note">
+                            <span>✓</span>
+                            <p>Ви нічого не сплачуєте під час оформлення заявки.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="delivery-faq">
+                    <p class="subtitle">ПОШИРЕНІ ЗАПИТАННЯ</p>
+                    <h2>Що варто знати?</h2>
+
+                    <div class="delivery-faq-grid">
+
+                        <article>
+                            <h3>Скільки коштує доставка?</h3>
+                            <p>Вартість залежить від способу отримання та параметрів посилки. Для замовлень від 999 грн
+                                доставка безкоштовна.</p>
+                        </article>
+
+                        <article>
+                            <h3>Чи можна замовити додому?</h3>
+                            <p>Кур’єрська доставка доступна там, де її підтримує обрана служба доставки.</p>
+                        </article>
+
+                        <article>
+                            <h3>Де подивитися статус?</h3>
+                            <p>Після відправлення стежте за повідомленнями служби доставки та інформацією за номером
+                                накладної.</p>
+                        </article>
+
+                        <article>
+                            <h3>Куди звернутися із запитанням?</h3>
+                            <p>Напишіть нам через контакти, вказані внизу сторінки, — допоможемо розібратися із
+                                замовленням.</p>
+                        </article>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+
+        <!-- WHY CHOOSE RONI -->
+        <section class="why-roni section" id="why-roni">
+            <div class="why-roni-container">
+
+                <div class="why-roni-heading">
+                    <div>
+                        <span class="why-roni-label">RONI · EST. 2016</span>
+                        <h2>Чому обирають <span>RoNi?</span></h2>
+                    </div>
+
+                    <p>
+                        Ми віримо, що чистота починається
+                        з правильного вибору. Саме тому
+                        дбаємо про кожну деталь.
+                    </p>
+                </div>
+
+                <div class="why-roni-grid">
+
+                    <div class="why-roni-card">
+                        <div class="why-roni-icon">✦</div>
+                        <span class="why-roni-number">01</span>
+                        <h3>Якість у деталях</h3>
+                        <p>
+                            Підбираємо засоби, які допомагають
+                            підтримувати чистоту та комфорт
+                            у вашому домі.
+                        </p>
+                    </div>
+
+                    <div class="why-roni-card">
+                        <div class="why-roni-icon">♡</div>
+                        <span class="why-roni-number">02</span>
+                        <h3>Турбота про клієнтів</h3>
+                        <p>
+                            Допомагаємо з вибором, відповідаємо
+                            на запитання та супроводжуємо
+                            ваше замовлення.
+                        </p>
+                    </div>
+
+                    <div class="why-roni-card">
+                        <div class="why-roni-icon">⌂</div>
+                        <span class="why-roni-number">03</span>
+                        <h3>Для кожного дому</h3>
+                        <p>
+                            Зібрали асортимент засобів
+                            для кухні, ванної, прання
+                            та щоденного догляду.
+                        </p>
+                    </div>
+
+                    <div class="why-roni-card">
+                        <div class="why-roni-icon">↗</div>
+                        <span class="why-roni-number">04</span>
+                        <h3>Зручне замовлення</h3>
+                        <p>
+                            Зрозумілий каталог, зручний кошик
+                            та доставка, щоб покупки
+                            були простішими.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="why-roni-bottom">
+                    <p>RoNi — чистота на кожен день.</p>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="contacts">
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a href="#home" class="footer-logo">RoNi<span>.</span></a>
+                <p class="footer-tagline">Чистота на кожен день</p>
+                <p class="footer-description">
+                    Створюємо комфорт і чистоту у вашому домі
+                    за допомогою якісних засобів.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Навігація</h3>
+                <a href="#home">Головна</a>
+                <a href="#catalog">Каталог</a>
+                <a href="#about">Про нас</a>
+                <a href="#delivery">Доставка</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Допомога</h3>
+                <a href="#delivery">Умови доставки</a>
+                <a href="mailto:hello@roni.ua">Зв'язатися з нами</a>
+                <a href="#cart" data-open-cart>Кошик</a>
+            </div>
+
+            <div class="footer-column footer-contacts">
+                <h3>Контакти</h3>
+                <a href="mailto:hello@roni.ua">hello@roni.ua</a>
+                <p>Україна</p>
+                <a href="mailto:hello@roni.ua" class="footer-contact-button">
+                    Написати нам <span>↗</span>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 RoNi. Усі права захищені.</p>
+            <p>ЧИСТОТА НА КОЖЕН ДЕНЬ <span>✦</span></p>
+        </div>
+    </footer>
+
+    <!-- CART BUTTON -->
+    <button id="cartOpen" class="roni-cart-button" type="button" data-open-cart>
+        🛒 Кошик <span id="cartCount">0</span>
+    </button>
+
+    <!-- CART PANEL -->
+    <div id="cartOverlay" class="cart-overlay" hidden></div>
+
+    <div id="cartPanel" class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+        <div class="cart-panel-header">
+            <h2 id="cartTitle">Мій кошик</h2>
+            <button id="cartClose" type="button" aria-label="Закрити кошик">✕</button>
+        </div>
+
+        <div id="cartItems"></div>
+        <p id="emptyCart" class="cart-empty">Ваш кошик поки порожній.</p>
+
+        <div class="cart-total">
+            <span>Разом:</span>
+            <strong id="cartTotal">0 ₴</strong>
+        </div>
+        <button id="checkoutButton" class="buy-button" type="button" disabled>Оформити замовлення</button>
+    </div>
+
+    <!-- ORDER MODAL -->
+    <dialog id="orderModal" class="order-modal" aria-labelledby="orderTitle">
+        <div class="order-header">
+            <div>
+                <p class="subtitle">RoNi · ЗАМОВЛЕННЯ</p>
+                <h2 id="orderTitle">Оформлення замовлення</h2>
+            </div>
+            <button type="button" id="orderClose" class="search-close" aria-label="Закрити">×</button>
+        </div>
+
+        <div id="orderSummary"></div>
+
+        <form id="orderForm">
+            <div id="quantityField" class="order-field" hidden>
+                <label for="orderQuantity">Кількість</label>
+                <input id="orderQuantity" name="quantity" type="number" min="1" max="99" value="1" required>
+            </div>
+            <div class="order-field">
+                <label for="customerName">Ім'я та прізвище</label>
+                <input id="customerName" name="name" autocomplete="name" required maxlength="100">
+            </div>
+            <div class="order-field">
+                <label for="customerPhone">Номер телефону</label>
+                <input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="+380" required
+                    maxlength="25">
+            </div>
+            <div class="order-field">
+                <label for="customerCity">Місто / населений пункт</label>
+                <input id="customerCity" name="city" autocomplete="address-level2" required maxlength="100">
+            </div>
+            <div class="order-field">
+                <label for="deliveryMethod">Спосіб доставки</label>
+                <select id="deliveryMethod" name="delivery" required>
+                    <option value="">Оберіть спосіб доставки</option>
+                    <option value="nova-post">Нова пошта — відділення</option>
+                    <option value="nova-locker">Нова пошта — поштомат</option>
+                    <option value="courier">Кур'єрська доставка</option>
+                </select>
+            </div>
+            <div class="order-field">
+                <label for="deliveryAddress" id="deliveryAddressLabel">Номер відділення / поштомату або адреса</label>
+                <input id="deliveryAddress" name="address" maxlength="200" required>
+            </div>
+            <div class="order-field">
+                <label for="orderComment">Коментар (необов'язково)</label>
+                <textarea id="orderComment" name="comment" rows="2" maxlength="500"></textarea>
+            </div>
+            <div class="order-total">
+                <span>Сума товарів:</span>
+                <strong id="orderTotal">0 ₴</strong>
+            </div>
+            <p class="order-note">Менеджер зателефонує для підтвердження замовлення та узгодження оплати й доставки.</p>
+            <label class="order-consent"><input name="consent" type="checkbox" required> Погоджуюся на використання
+                контактних даних для обробки цього замовлення.</label>
+            <p id="orderStatus" role="status" aria-live="polite"></p>
+            <button type="submit" class="buy-button" id="orderSubmit">Надіслати замовлення</button>
+        </form>
+        <div id="orderSuccess" role="status" hidden>
+            <h3>Дякуємо за замовлення!</h3>
+            <p id="orderReceipt"></p>
+            <p>Найближчим часом наш менеджер зателефонує вам.</p>
+            <button type="button" class="buy-button" id="orderDone">Продовжити перегляд</button>
+        </div>
+    </dialog>
+
+    <!-- SEARCH MODAL -->
+    <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Пошук товарів">
+        <div class="search-modal">
+            <div class="search-header">
+                <div>
+                    <p class="subtitle">RONI</p>
+                    <h2>Пошук товарів</h2>
+                </div>
+
+                <button type="button" id="searchClose" class="search-close" aria-label="Закрити пошук">×</button>
+            </div>
+
+            <div class="search-input-wrap">
+                <span>⌕</span>
+                <input type="text" id="searchInput" placeholder="Введіть назву товару..." autocomplete="off">
+            </div>
+
+            <p class="search-caption" id="searchCaption">
+                Популярні товари
+            </p>
+
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <p id="toast" role="status" aria-live="polite" hidden></p>
+    <script src="app.js" defer></script>
+    <script src="product-variants.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,440 @@
+/* =====================================
+   RONI — PRODUCT DETAIL PAGE
+===================================== */
+
+.product-detail-page {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 35px 0 80px;
+}
+
+.product-detail-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 45px;
+    color: #888;
+    font-size: 13px;
+}
+
+.product-detail-breadcrumbs a {
+    color: #777;
+    text-decoration: none;
+    transition: color .2s;
+}
+
+.product-detail-breadcrumbs a:hover {
+    color: #315d36;
+}
+
+.product-detail-breadcrumbs strong {
+    color: #17351f;
+    font-weight: 600;
+}
+
+.product-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.product-detail-visual {
+    min-width: 0;
+}
+
+.product-detail-image {
+    min-height: 560px;
+    background: #eeefe7;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-detail-image::before {
+    content: "";
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border-radius: 50%;
+    background: #e1e5d9;
+}
+
+.product-detail-bottle {
+    position: relative;
+    z-index: 1;
+    width: 205px;
+    height: 345px;
+    border-radius: 34px 34px 27px 27px;
+    background: linear-gradient(100deg, #fdfdf9, #e6e8df 55%, #fafaf5);
+    box-shadow: 18px 25px 45px rgba(23, 53, 31, .16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-detail-bottle::before {
+    content: "";
+    position: absolute;
+    top: -19px;
+    width: 76px;
+    height: 28px;
+    border-radius: 7px 7px 3px 3px;
+    background: #315d36;
+}
+
+.product-detail-bottle-cap {
+    position: absolute;
+    top: -38px;
+    width: 45px;
+    height: 20px;
+    border-radius: 5px 5px 0 0;
+    background: #17351f;
+}
+
+.product-detail-bottle-label {
+    width: 155px;
+    min-height: 175px;
+    background: #f8f8f4;
+    border: 1px solid #e5e7dd;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 10px;
+    text-align: center;
+}
+
+.product-detail-brand {
+    font-family: "Playfair Display", serif;
+    font-size: 31px;
+    color: #17351f;
+}
+
+.product-detail-brand-line {
+    width: 35px;
+    height: 1px;
+    background: #315d36;
+    margin: 8px 0 12px;
+}
+
+.product-detail-bottle-name {
+    color: #315d36;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.product-detail-brand-small {
+    margin-top: 13px;
+    color: #999;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.product-detail-visual-caption {
+    position: absolute;
+    bottom: 25px;
+    left: 30px;
+    color: #71806d;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.product-detail-info {
+    padding: 15px 0;
+}
+
+.product-detail-category {
+    color: #648267;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.product-detail-info h1 {
+    color: #17351f;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(32px, 4vw, 47px);
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.product-detail-divider {
+    width: 65px;
+    height: 2px;
+    background: #315d36;
+    margin: 28px 0;
+}
+
+.product-detail-description {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.product-detail-price {
+    color: #17351f;
+    font-size: 35px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.product-detail-price span {
+    font-size: 24px;
+}
+
+.product-detail-note {
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.product-detail-quantity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 280px;
+    margin-bottom: 25px;
+    color: #17351f;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.product-quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dedfd7;
+    height: 43px;
+}
+
+.product-quantity-control button {
+    width: 39px;
+    height: 41px;
+    border: 0;
+    background: transparent;
+    color: #17351f;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.product-quantity-control input {
+    width: 45px;
+    height: 41px;
+    border: 0;
+    outline: none;
+    text-align: center;
+    color: #17351f;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.product-quantity-control input::-webkit-inner-spin-button,
+.product-quantity-control input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.product-detail-actions {
+    display: flex;
+    gap: 12px;
+    max-width: 440px;
+}
+
+.product-detail-actions button {
+    min-height: 53px;
+    flex: 1;
+    padding: 0 18px;
+    border: 1px solid #17351f;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.product-detail-add {
+    background: transparent;
+    color: #17351f;
+}
+
+.product-detail-add:hover {
+    background: #edf0e9;
+}
+
+.product-detail-buy {
+    background: #17351f;
+    color: white;
+}
+
+.product-detail-buy:hover {
+    background: #315d36;
+}
+
+.product-detail-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #e8e8e1;
+}
+
+.product-detail-benefits div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.product-detail-benefits span {
+    color: #648267;
+}
+
+.product-detail-benefits p {
+    color: #777;
+    font-size: 13px;
+    margin: 0;
+}
+
+.product-detail-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 90px;
+    padding-top: 25px;
+    border-top: 1px solid #e8e8e1;
+}
+
+.product-detail-bottom p {
+    color: #17351f;
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+}
+
+.product-detail-bottom a {
+    color: #315d36;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.product-loading,
+.product-not-found {
+    padding: 100px 20px;
+    text-align: center;
+    color: #17351f;
+}
+
+.product-not-found h2 {
+    font-family: "Playfair Display", serif;
+}
+
+.product-not-found a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #315d36;
+}
+
+@media (max-width: 850px) {
+    .product-detail {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .product-detail-image {
+        min-height: 440px;
+    }
+
+    .product-detail-bottle {
+        transform: scale(.85);
+    }
+
+    .product-detail-info {
+        padding: 0;
+    }
+}
+
+@media (max-width: 550px) {
+    .product-detail-page {
+        padding-top: 22px;
+    }
+
+    .product-detail-breadcrumbs {
+        margin-bottom: 25px;
+        font-size: 11px;
+    }
+
+    .product-detail-image {
+        min-height: 350px;
+    }
+
+    .product-detail-bottle {
+        transform: scale(.72);
+    }
+
+    .product-detail-info h1 {
+        font-size: 32px;
+    }
+
+    .product-detail-actions {
+        flex-direction: column;
+    }
+
+    .product-detail-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 55px;
+    }
+}
+
+
+/* =========================================
+   RONI — ПРИБРАТИ ВЕЛИКЕ КРУГЛЕ ТЛО
+   НА СТОРІНЦІ ТОВАРУ
+========================================= */
+
+.product-detail-visual {
+    overflow: hidden;
+}
+
+.product-detail-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px !important;
+    background: #f8f8f4 !important;
+}
+
+.product-detail-image::before,
+.product-detail-image::after,
+.product-detail-visual::before,
+.product-detail-visual::after {
+    content: none !important;
+    display: none !important;
+}
+
+.product-detail-image .product-real-image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    max-height: 600px;
+    object-fit: contain;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+.product-detail-image .product-real-image { max-width: 100%; }
+@media (max-width: 550px) {
+    .product-detail-image .product-real-image { min-height: 0; max-height: 350px; }
+}

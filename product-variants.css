@@ -1,0 +1,67 @@
+/* ===========================
+   RONI — ВИБІР ОБ'ЄМУ ТОВАРУ
+=========================== */
+
+.roni-variants {
+    margin: 20px 0 24px;
+}
+
+.roni-variants-label {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #32483a;
+}
+
+.roni-variants-options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.roni-variant {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 10px 18px;
+
+    color: #23402c;
+    background: #ffffff;
+
+    border: 1px solid #d2d9d0;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s,
+        border-color 0.2s,
+        color 0.2s;
+}
+
+.roni-variant:hover {
+    background: #eaf1e8;
+    border-color: #537557;
+}
+
+.roni-variant.is-current {
+    background: #17351e;
+    border-color: #17351e;
+    color: #ffffff;
+}
+
+.roni-variant:focus-visible {
+    outline: 2px solid #527754;
+    outline-offset: 3px;
+}
+
+.product-detail-note[hidden] {
+    display: none !important;
+}
